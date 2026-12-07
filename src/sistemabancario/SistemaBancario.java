@@ -4,10 +4,9 @@
  */
 package sistemabancario;
 
-import controlador.ClienteControlador;
-import modelo.Cliente;
-import java.sql.SQLException;
-import java.util.List;
+import hilos.ColaSolicitudes;
+import modelo.Solicitud;
+import java.math.BigDecimal;
 
 /**
  *
@@ -16,26 +15,27 @@ import java.util.List;
 public class SistemaBancario {
 
     public static void main(String[] args) {
+        ColaSolicitudes cola = new ColaSolicitudes();
 
-        ClienteControlador controlador = new ClienteControlador();
+        cola.iniciarProcesadores();
 
-        try {
+        Solicitud solicitud1 = new Solicitud(
+                null,
+                1,
+                "DEPOSITO",
+                new BigDecimal("1000.00"),
+                "Prueba de deposito"
+        );
 
-            List<Cliente> clientes = controlador.listarClientes();
+        Solicitud solicitud2 = new Solicitud(
+                1,
+                null,
+                "RETIRO",
+                new BigDecimal("500.00"),
+                "Prueba de retiro"
+        );
 
-            System.out.println("LISTA DE CLIENTES");
-
-            for (Cliente cliente : clientes) {
-                System.out.println(
-                        cliente.getIdCliente() + " - "
-                        + cliente.getNombre() + " - "
-                        + cliente.getIdentificacion()
-                );
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Error al consultar clientes:");
-            System.out.println(e.getMessage());
-        }
+        cola.agregarSolicitud(solicitud1);
+        cola.agregarSolicitud(solicitud2);
     }
 }

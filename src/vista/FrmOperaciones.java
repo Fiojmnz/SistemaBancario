@@ -23,6 +23,8 @@ public class FrmOperaciones extends javax.swing.JFrame {
      */
     public FrmOperaciones() {
         initComponents();
+        
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     }
 
     /**

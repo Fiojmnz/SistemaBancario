@@ -27,6 +27,8 @@ public class FrmHistorial extends javax.swing.JFrame {
 
     public FrmHistorial() {
         initComponents();
+        
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         modeloTabla = new DefaultTableModel(
                 new Object[]{
